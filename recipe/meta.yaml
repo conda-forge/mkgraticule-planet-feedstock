@@ -1,4 +1,4 @@
-{% set version = "1.4.0" %}
+{% set version = "2.0.0" %}
 
 package:
   name: mkgraticule-planet
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/ryodohemmi/mkgraticule_planet/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: c1348a6afe98ef43153b4588d62a704ab9b078536e579d2759d23fd9ed8c1df5
+  sha256: 78f6578af8b3cfa6e36281946a6df6dfe240b7dc91f067752a91d7f09c42b5e7
 
 build:
   noarch: python
@@ -20,7 +20,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools >=68.0
+    - setuptools >=77.0.3
   run:
     - python >={{ python_min }}
     - numpy
@@ -35,14 +35,18 @@ test:
     - mkgraticule_planet
   commands:
     - mkgraticule --help
+    - mkgraticule phobos.ply -kgen -b PHOBOS -g 30 30 -r 5 5 -meta
+    - python -c "from mkgraticule_planet import mkgraticule, get_body_radii; assert get_body_radii(401, kernel_generic=True) == (13, 11.4, 9.1)"
     - mkgraticule_planet --version
     - mkgraticule_planet --help
 
 about:
   home: https://github.com/ryodohemmi/mkgraticule_planet
-  summary: Create planetary-scale graticules with multi-format labels for any GDAL/PROJ-supported CRS — exported as GeoPackage, SpatiaLite, or fitted 3D PLY
+  summary: Create planetary graticules from a CRS, shape mesh or SPICE text kernels as GeoPackage, SpatiaLite or 3D PLY
   license: Apache-2.0
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - THIRD_PARTY_NOTICES.md
 
 extra:
   recipe-maintainers:
