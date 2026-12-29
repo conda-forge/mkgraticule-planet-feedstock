@@ -1,4 +1,4 @@
-{% set version = "2.3.0" %}
+{% set version = "2.3.1" %}
 
 package:
   name: mkgraticule-planet
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/ryodohemmi/mkgraticule_planet/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: fd9639b0895bca7f473fc4cf9e406a5efbb132389495218afd68cdea52e04d5a
+  sha256: 168e99db5b9ab6a1793d8db4ad2bba917774efe7112fb674773eef603987f344
 
 build:
   number: 0
