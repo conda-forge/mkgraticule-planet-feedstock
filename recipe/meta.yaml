@@ -1,4 +1,4 @@
-{% set version = "2.3.1" %}
+{% set version = "2.4.0" %}
 
 package:
   name: mkgraticule-planet
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/ryodohemmi/mkgraticule_planet/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 168e99db5b9ab6a1793d8db4ad2bba917774efe7112fb674773eef603987f344
+  sha256: cd1e0be70eea6e0dcbba4ee60306ed02b98ea03f80c61a9ab4997acff4958509
 
 build:
   number: 0
@@ -61,7 +61,7 @@ test:
 
 about:
   home: https://github.com/ryodohemmi/mkgraticule_planet
-  summary: Create planetary graticules from a CRS, shape mesh or SPICE text kernels as GeoPackage, SpatiaLite or 3D PLY
+  summary: Create planetary graticules from a CRS, shape mesh or SPICE text kernels as GeoPackage, SpatiaLite, GeoParquet or 3D PLY
   license: Apache-2.0
   license_file:
     - LICENSE
